@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wedding Invitation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Playfair Display', serif;
+      background: #6d1f1f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 15px;
+    }
+
+    .card {
+      background: #7a2323;
+      max-width: 900px;
+      width: 100%;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .left img {
+      width: 100%;
+      border-radius: 15px;
+      animation: zoomIn 1.5s ease;
+    }
+
+    .save-date {
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+      opacity: .8;
+      animation: slideDown 1.2s ease;
+    }
+
+    .love-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      margin: 20px 0;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .info {
+      margin-top: 20px;
+      line-height: 1.8;
+      animation: fadeUp 2s ease;
+    }
+
+    .info strong {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #fff;
+      margin: 20px 0;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      color: pink;
+      animation: floatUp 6s linear infinite;
+      opacity: .8;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes zoomIn {
+      from {transform: scale(.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    @keyframes slideDown {
+      from {transform: translateY(-30px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    @keyframes fadeUp {
+      from {transform: translateY(30px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      
+      <!-- Left -->
+      <div class="left">
+        <!-- Thay ảnh cưới của bạn tại đây -->
+        <img src="wedding.jpg" alt="Wedding Photo">
+      </div>
+
+      <!-- Right -->
+      <div class="right">
+        <div class="save-date">SAVE THE DATE</div>
+
+        <div class="love-text">I Love You</div>
+
+        <div class="divider"></div>
+
+        <div class="info">
+          <strong>THƯ MỜI TIỆC CƯỚI</strong>
+          Chủ Nhật · 10:30<br>
+          <strong>25 - 01 - 2025</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hearts -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
